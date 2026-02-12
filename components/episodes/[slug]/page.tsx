@@ -50,7 +50,10 @@ export default function EpisodePage({ params }: PageProps) {
       <Container>
         {/* Video Section */}
         <div className="mb-8">
-          <YouTubeEmbed url={episode.youtubeUrl} title={episode.title} />
+          <YouTubeEmbed 
+            videoUrl={episode.youtubeUrl} 
+            title={episode.title} 
+          />
         </div>
 
         {/* Episode Info */}

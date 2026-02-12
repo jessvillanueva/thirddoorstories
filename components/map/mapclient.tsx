@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import MapFilter from './mapfilter';
 import MapEntryCard from './mapentrycard';
 
@@ -23,12 +23,16 @@ export default function MapClient({ entries }: MapClientProps) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredEntries = entries.filter((entry) => {
-    const matchesCategory = activeCategory === 'All' || entry.category === activeCategory;
-    const matchesSearch = entry.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         entry.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Memoize filtered results for performance
+  const filteredEntries = useMemo(() => {
+    return entries.filter((entry) => {
+      const matchesCategory = activeCategory === 'All' || entry.category === activeCategory;
+      const matchesSearch = 
+        entry.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        entry.description.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [entries, activeCategory, searchQuery]);
 
   return (
     <>
@@ -41,16 +45,30 @@ export default function MapClient({ entries }: MapClientProps) {
 
       {filteredEntries.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-text-secondary text-lg">
-            No programs found. Try a different search or filter.
+          <p className="text-text-secondary text-lg mb-4">
+            No programs found matching your filters.
           </p>
+          <button
+            onClick={() => {
+              setActiveCategory('All');
+              setSearchQuery('');
+            }}
+            className="text-gold hover:underline font-medium"
+          >
+            Clear filters
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredEntries.map((entry) => (
-            <MapEntryCard key={entry.id} {...entry} />
-          ))}
-        </div>
+        <>
+          <p className="text-text-secondary mb-4">
+            Showing {filteredEntries.length} {filteredEntries.length === 1 ? 'program' : 'programs'}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredEntries.map((entry) => (
+              <MapEntryCard key={entry.id} {...entry} />
+            ))}
+          </div>
+        </>
       )}
     </>
   );
