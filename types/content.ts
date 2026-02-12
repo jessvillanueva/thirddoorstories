@@ -33,7 +33,7 @@ export interface MapEntry {
   name: string;
   description: string;
   external_link: string;
-  category: 'Microgrant' | 'Residency' | 'Hacker House' | 'Program';
+  category: 'Microgrant' | 'Residency' | 'Hacker House' | 'Program' | 'Fellowship' | 'Community';
   geography: string;
   eligibility: string;
   tags: string[];

@@ -1,283 +1,309 @@
 import { Episode, Essay, MapEntry, CalendarItem } from '@/types/content';
 
-export const mockEpisodes: Episode[] = [
+export const episodes: Episode[] = [
   {
-    slug: 'from-dropout-to-medici-grant',
-    title: 'From College Dropout to 1517 Medici Grant',
-    synopsis: 'How Sarah left Stanford to build climate tech—and got funded to do it',
-    description: 'Sarah Chen was three semesters into her Computer Science degree at Stanford when she realized the traditional path wasn\'t for her. Instead of graduating, she applied for the 1517 Medici Grant and used it to bootstrap her climate tech startup. This is her story of taking the third door.',
-    thumbnail_url: '/images/episodes/medici-grant-thumb.jpg',
+    slug: 'canadas-hidden-builder-underworld',
+    title: "Canada's Hidden Builder Underworld",
+    synopsis: "Vancouver's North House, Toronto's Cansbridge, Waterloo's Socratica demos, Calgary's 831 huddles—the hacker houses and communities that never make it into college brochures. But is staying in Canada enough?",
+    description: "Vancouver's North House and The Syndicate. Waterloo's Socratica demos. Toronto's Cansbridge circle. Calgary's 831 huddles. The hacker houses, co-working spaces, and grassroots builder communities that never make it into college brochures – but is staying in Canada enough? Or should someone need to leave to go somewhere else like SF to make it?",
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=Canada%27s+Hidden+Builder+Underworld',
     video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    duration: '24:15',
-    release_date: '2024-11-15',
-    series: 'Third Door Paths',
-    path_type: 'Interview',
-    location: 'San Francisco, CA',
-    map_notes: [
-      'Filmed at 1517 Fund office in SOMA',
-      'Visited Sarah\'s workspace at Runway coworking',
-      'Coffee meeting at Sightglass'
-    ],
-    bts_notes: 'Sarah\'s energy was incredible. We ended up filming for 4 hours because she had so many insights about the grant application process. The hardest part was narrowing down which stories to include.',
-    patreon_extras_url: 'https://patreon.com/thirddoorstories/posts/medici-extras',
-    featured: true
-  },
-  {
-    slug: 'building-without-a-degree',
-    title: 'Building a $2M ARR SaaS Without a Degree',
-    synopsis: 'The self-taught developer who turned side projects into a thriving business',
-    description: 'Marcus never went to college. At 19, he was working at a coffee shop and teaching himself to code at night. Five years later, his SaaS product serves over 500 companies and generates $2M in annual recurring revenue. We dive deep into how he learned, built, and scaled—all without the traditional credentials.',
-    thumbnail_url: '/images/episodes/building-without-degree-thumb.jpg',
-    video_url: 'https://www.youtube.com/watch?v=xvFZjo5PgG0',
-    duration: '32:48',
-    release_date: '2024-10-22',
-    series: 'Third Door Paths',
-    path_type: 'Deep Dive',
-    location: 'Austin, TX',
-    map_notes: [
-      'Marcus\'s home office setup',
-      'Local coffee shop where he learned to code',
-      'Downtown Austin skyline shots'
-    ],
-    bts_notes: 'Marcus was incredibly transparent about his revenue numbers and early struggles. We spent a whole afternoon going through his original notebooks from when he was first learning JavaScript.',
-    patreon_extras_url: 'https://patreon.com/thirddoorstories/posts/marcus-extras'
-  },
-  {
-    slug: 'the-residency-experience',
-    title: 'Inside The Residency: 3 Months That Changed Everything',
-    synopsis: 'What happens when you give young builders space, time, and community',
-    description: 'The Residency brings together 20 ambitious young people for three months of building, learning, and exploring in San Francisco. We followed three residents through their entire journey—from arrival to demo day—to understand what makes this model so powerful for people taking unconventional paths.',
-    thumbnail_url: '/images/episodes/residency-experience-thumb.jpg',
-    video_url: 'https://www.youtube.com/watch?v=9bZkp7q19f0',
-    duration: '41:20',
-    release_date: '2024-09-08',
-    series: 'Programs & Places',
+    duration: 'TBD',
+    release_date: '2026-03-15',
+    series: 'Season 1',
     path_type: 'Documentary Short',
-    location: 'San Francisco, CA',
+    location: 'Vancouver, Toronto, Waterloo, Calgary',
     map_notes: [
-      'The Residency house in Inner Sunset',
-      'Weekly dinner locations around SF',
-      'Demo day at The Battery'
+      'North House and The Syndicate in Vancouver',
+      'Socratica demo sessions in Waterloo',
+      'Cansbridge community gatherings in Toronto',
+      '831 huddles in Calgary'
     ],
-    bts_notes: 'This was our most ambitious project yet. We embedded with the cohort for two weeks and conducted over 15 interviews. The community energy was unlike anything I\'ve experienced.'
-  }
-];
-
-export const mockEssays: Essay[] = [
-  {
-    slug: 'why-the-third-door-matters',
-    title: 'Why the Third Door Matters Now More Than Ever',
-    description: 'In a world optimizing for legibility, the unconventional path is becoming the most rational choice',
-    cover_image_url: '/images/essays/third-door-matters-cover.jpg',
-    body: `# Why the Third Door Matters Now More Than Ever
-
-There's a concept in Alex Banayan's book that resonates deeply with what we're documenting: when everyone is waiting in the same line, there's always a third door.
-
-The first door is the traditional path: college, internship, corporate ladder. The second door is for the privileged few—legacy admits, trust fund kids, those born with connections.
-
-But the third door? That's for everyone else who's willing to do the work, think differently, and create their own opportunities.
-
-## The Credential Inflation Crisis
-
-College degrees used to mean something. Now they're table stakes. Master's degrees are the new bachelor's. The goalposts keep moving, and the debt keeps piling up.
-
-Meanwhile, the internet has democratized learning in ways our institutions haven't caught up with. You can learn more practical skills from a $50 online course than from a $50,000 semester.
-
-## The Rise of Alternative Paths
-
-We're seeing an explosion of third door opportunities:
-
-- Microgrants like 1517 and Emergent Ventures funding young builders
-- Residencies providing space and community without institutional overhead
-- Hacker houses where people build products together
-- Online communities replacing campus networks
-
-These aren't just alternatives—they're often better suited to how people actually learn and build today.
-
-## What We're Documenting
-
-Third Door Stories exists to make these paths more visible. Every episode, every essay, every map entry is proof that there are viable alternatives to the default path.
-
-Not everyone needs to drop out. Not everyone needs a grant. But everyone deserves to know their options.
-
-The third door is always there. We're just helping people find it.`,
-    read_time: '5 min read',
-    publish_date: '2024-11-01',
-    topic_tags: ['Education', 'Alternative Paths', 'Philosophy'],
+    bts_notes: 'Filmed across four Canadian cities over two months. Access granted through existing Socratica and Cansbridge connections. Explores the tension between building locally vs. relocating to traditional tech hubs.',
+    patreon_extras_url: 'https://patreon.com/thirddoorstories/posts/canada-extras',
     featured: true
   },
   {
-    slug: 'the-microgrant-landscape-2024',
-    title: 'The Microgrant Landscape in 2024: A Complete Guide',
-    description: 'Everything you need to know about microgrants for young builders and dropouts',
-    cover_image_url: '/images/essays/microgrant-landscape-cover.jpg',
-    body: `# The Microgrant Landscape in 2024: A Complete Guide
-
-Microgrants have emerged as one of the most powerful tools for young people taking unconventional paths. Here's what you need to know.
-
-## What Are Microgrants?
-
-Microgrants are small funding amounts ($1,000-$100,000) given to individuals or small teams, typically with minimal strings attached. Unlike traditional grants or VC funding, they prioritize giving young people resources to explore, learn, and build.
-
-## Major Players
-
-**1517 Fund** - The OG. Started by Danielle Strachman and Michael Gibson to support people under 23 who've stopped out of school. Grants range from $5,000 to $100,000.
-
-**Emergent Ventures** - Tyler Cowen's grant program at the Mercatus Center. More flexible on age and education status. Known for fast decisions.
-
-**Thiel Fellowship** - The famous one. $100,000 to stop out of school and build something. Highly competitive but life-changing for recipients.
-
-## How to Apply
-
-The secret? Just apply. Most people disqualify themselves before even trying. The worst that happens is a no.
-
-Focus on:
-- What you want to build/explore
-- Why you specifically should do this
-- What you'll do with the funding
-
-Skip the formal business plan. These programs want to fund people, not polished pitches.
-
-## Beyond the Money
-
-The real value isn't the cash—it's the network, credibility, and permission to pursue your path. Alumni communities from these programs are incredibly valuable.
-
-## Next Steps
-
-Check our map for a full list of available microgrants. Applications are usually rolling, so start now.
-
-The opportunity cost of not applying is higher than you think.`,
-    read_time: '8 min read',
-    publish_date: '2024-10-15',
-    topic_tags: ['Microgrants', 'Funding', 'Resources', 'Guide']
+    slug: 'what-a-1000-microgrant-actually-does-to-a-young-brain',
+    title: "What a $1,000 Microgrant Actually Does to a Young Brain",
+    synopsis: "Following a young builder who got a no-strings check from Emergent Ventures or 1517 Medici. Not life-changing money—life-changing permission.",
+    description: "Following a young yet bright mind who got a no-strings check from Emergent Ventures or 1517 Medici. Not life-changing money, but rather life-changing permission. This is how a 'small' cash grant rewires someone's sense of what's allowed.",
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=What+a+$1000+Microgrant+Does',
+    video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    duration: 'TBD',
+    release_date: '2026-04-01',
+    series: 'Season 1',
+    path_type: 'Deep Dive',
+    location: 'TBD',
+    map_notes: [
+      'Emergent Ventures or 1517 Medici grant announcement',
+      'First 90 days of building',
+      'The psychological shift from permission seeker to builder'
+    ],
+    bts_notes: "Intimate portrait following a microgrant recipient's first 90 days post-grant. Documenting the psychological shift from 'permission seeker' to 'builder with backing.'",
+    patreon_extras_url: 'https://patreon.com/thirddoorstories/posts/microgrant-brain-extras',
+    featured: false
+  },
+  {
+    slug: 'the-residency-inside-look',
+    title: 'The Residency: What Happens When Ambitious Builders Live Together',
+    synopsis: "Inside The Residency's Vancouver chapter—where young builders trade rent for accountability, community, and shipping velocity.",
+    description: "An inside look at The Residency Vancouver, a home for ambitious builders. What happens when you put 8-12 builders under one roof with shared goals, resources, and accountability? This episode explores the daily rhythms, community dynamics, and what residents actually ship.",
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=The+Residency+Inside+Look',
+    video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    duration: 'TBD',
+    release_date: '2026-05-01',
+    series: 'Season 1',
+    path_type: 'Documentary Short',
+    location: 'Vancouver',
+    map_notes: [
+      'The Residency Vancouver house tour',
+      'Daily standup rituals',
+      'Shipping celebrations and demos',
+      'Community dinner footage'
+    ],
+    bts_notes: 'Week-long embedded journalism at The Residency Vancouver. Daily vlogs, resident interviews, and documentation of shipping rituals.',
+    patreon_extras_url: 'https://patreon.com/thirddoorstories/posts/residency-extras',
+    featured: false
   }
 ];
 
-export const mockMapEntries: MapEntry[] = [
+export const essays: Essay[] = [
+  {
+    slug: 'the-third-door-map',
+    title: "The Third Door Map: A Directory You Won't Find in College",
+    description: 'A living database of microgrants, residencies, and communities that make alternative paths less mysterious',
+    cover_image_url: 'https://placehold.co/1200x630/2B2B2B/D4A574?text=The+Third+Door+Map',
+    body: `# The Third Door Map: A Directory You Won't Find in College
+
+College counselors won't tell you about 1517 Fund. Career advisors won't mention Emergent Ventures. Your school's resource center probably doesn't know The Residency exists.
+
+That's the gap this map fills.
+
+## What This Is
+
+This is a living directory of the infrastructure that makes Door 3 accessible:
+- Microgrants that fund young builders without equity or control
+- Residencies that provide housing and community for ambitious people
+- Hacker houses where technical teams build together
+- Fellowships that combine funding with networks
+- Communities where builders meet, demo, and ship
+
+## Why It Matters
+
+Most people never take the third door because they don't know it exists. Or they think it's only for the "chosen few" with connections.
+
+Reality: Most of these programs have open applications. Most are actively looking for people to fund and support. Most have rolling deadlines.
+
+The barrier isn't access—it's awareness.
+
+## How to Use This
+
+Start by exploring what resonates:
+- If you're under 18: look at Bagel Fund, Nautilus (if under 22)
+- If you're considering dropping out: 1517 Fund, Thiel Fellowship
+- If you need community: Socratica, Merge Club
+- If you want to relocate: The Residency, FR8
+
+Don't overthink it. Just apply. The opportunity cost of not trying is higher than you think.`,
+    read_time: '4 min read',
+    publish_date: '2026-02-01',
+    topic_tags: ['Microgrants', 'Residencies', 'Alternative Education', 'Resources'],
+    featured: true
+  },
+  {
+    slug: 'why-microgrants-matter',
+    title: 'Why Microgrants Matter More Than the Dollar Amount',
+    description: "It's not about the $1,000 or $5,000. It's about what that check represents.",
+    cover_image_url: 'https://placehold.co/1200x630/2B2B2B/D4A574?text=Why+Microgrants+Matter',
+    body: `# Why Microgrants Matter More Than the Dollar Amount
+
+A $1,000 grant isn't going to change your bank account. But it might change everything else.
+
+## The Permission Problem
+
+Most young people don't lack ideas or drive. They lack permission.
+
+Permission to stop out of school. Permission to work on "unserious" projects. Permission to prioritize building over optimizing their resume.
+
+When someone like Tyler Cowen (Emergent Ventures) or Danielle Strachman (1517 Fund) gives you money—no strings attached—they're not just funding your project. They're giving you permission to pursue it.
+
+## The Signal
+
+A microgrant is a signal. To yourself, to your family, to your network.
+
+"Someone credible thinks this is worth doing."
+
+That signal unlocks conversations, introductions, and opportunities that the money itself never could.
+
+## Beyond the Check
+
+The real value:
+- Access to alumni networks full of builders on similar paths
+- Credibility when talking to potential collaborators or customers
+- Accountability to someone who believes in you
+- Proof that taking the third door is a legitimate choice
+
+The money runs out. The permission and network compound.
+
+## What This Means for You
+
+If you're waiting to have a "good enough" idea before applying to microgrants—stop. The application process itself is valuable. It forces you to articulate what you want to build and why.
+
+And if you get funded? That $1,000 might be the cheapest and highest-ROI permission slip you ever get.`,
+    read_time: '3 min read',
+    publish_date: '2026-02-10',
+    topic_tags: ['Microgrants', 'Builder Communities', 'Alternative Education', 'Permission'],
+    featured: false
+  }
+];
+
+export const mapEntries: MapEntry[] = [
   {
     id: '1517-fund',
     name: '1517 Fund',
-    description: 'Venture capital fund and grant program for young people who have stopped out of traditional education to pursue their own path. Offers Medici Project grants and early-stage investments.',
+    description: 'Grants for young people dropping out or skipping college to build projects',
     external_link: 'https://www.1517fund.com',
     category: 'Microgrant',
-    geography: 'Global (preference for US-based)',
-    eligibility: 'Under 23, stopped out of traditional school',
-    tags: ['Microgrant', 'VC', 'Thiel Fellowship Adjacent', 'Peter Thiel']
+    geography: 'North America',
+    eligibility: 'Under 25, not enrolled in 4-year degree',
+    tags: ['microgrant', 'youth', 'dropout', 'college alternative', 'peter thiel']
   },
   {
     id: 'emergent-ventures',
     name: 'Emergent Ventures',
-    description: 'Grant program led by economist Tyler Cowen at the Mercatus Center. Supports innovative projects and people with "stubborn optimism." Known for fast decision-making and flexible criteria.',
+    description: 'Grants funding scalable, zero-to-one moonshot/technology ideas for intellects',
     external_link: 'https://www.mercatus.org/emergent-ventures',
     category: 'Microgrant',
-    geography: 'Global',
-    eligibility: 'Open to all ages and backgrounds',
-    tags: ['Microgrant', 'Tyler Cowen', 'Fast Applications', 'Flexible']
+    geography: 'Global (special branch in India)',
+    eligibility: '13+ years old',
+    tags: ['microgrant', 'tyler cowen', 'moonshots', 'global', 'fast applications']
   },
   {
-    id: 'the-residency',
-    name: 'The Residency',
-    description: 'Three-month program in San Francisco for ambitious young people to build, learn, and explore. Provides housing, community, and weekly programming. No formal curriculum—just space to pursue your projects.',
-    external_link: 'https://www.theresidency.com',
-    category: 'Residency',
-    geography: 'San Francisco, CA',
-    eligibility: '18-25, working on projects or exploring new paths',
-    tags: ['Residency', 'San Francisco', 'Community', 'Project-Based']
-  },
-  {
-    id: 'buildspace',
-    name: 'Buildspace',
-    description: 'Online community and program where people build projects together. Known for "nights & weekends" program and strong community of builders. Free to join.',
-    external_link: 'https://buildspace.so',
-    category: 'Program',
-    geography: 'Online (Global)',
-    eligibility: 'Open to anyone willing to build',
-    tags: ['Online', 'Community', 'Web3', 'Building in Public', 'Free']
-  },
-  {
-    id: 'fr8',
-    name: 'FR8',
-    description: 'Network of hacker houses and builder residencies across multiple cities. Provides affordable housing and community for people working on startups and creative projects.',
-    external_link: 'https://www.fr8.network',
-    category: 'Hacker House',
-    geography: 'Multiple cities (SF, NYC, Austin)',
-    eligibility: 'Working on a project, willing to contribute to community',
-    tags: ['Hacker House', 'Coliving', 'Startups', 'Multi-city']
+    id: 'cansbridge-fellowship',
+    name: 'Cansbridge Fellowship',
+    description: "Fellowship for Canada's most promising leaders; 15 students intern in Asia and join lifelong community",
+    external_link: 'https://www.cansbridgefellowship.com',
+    category: 'Fellowship',
+    geography: 'Canada',
+    eligibility: 'Canadian university students',
+    tags: ['fellowship', 'canada', 'asia', 'leadership', 'university']
   },
   {
     id: 'socratica',
     name: 'Socratica',
-    description: 'Reading and discussion-based community focused on deep learning outside traditional academia. Runs cohort-based programs and local chapters.',
-    external_link: 'https://www.socratica.info',
+    description: 'Open collective of makers, artists, designers, engineers working on passion projects weekly',
+    external_link: 'https://www.socratica.info/',
+    category: 'Community',
+    geography: '30+ nodes globally (Waterloo, NYC, Calgary, Vancouver)',
+    eligibility: 'Usually Waterloo/university students',
+    tags: ['community', 'demos', 'passion projects', 'global network', 'makers']
+  },
+  {
+    id: 'cansbridge-scholars',
+    name: 'Cansbridge Scholars',
+    description: 'Program for 18-25 year olds teaching entrepreneurship and empathy in the age of AI',
+    external_link: 'https://www.cansbridgescholars.com/',
     category: 'Program',
-    geography: 'Multiple cities + Online',
-    eligibility: 'Interest in intellectual exploration',
-    tags: ['Reading', 'Philosophy', 'Community', 'Discussion-Based']
+    geography: 'Canada',
+    eligibility: '18-25 years old',
+    tags: ['program', 'canada', 'entrepreneurship', 'ai', 'life skills']
+  },
+  {
+    id: 'the-residency',
+    name: 'The Residency',
+    description: 'Homes for ambitious builders',
+    external_link: 'https://www.livetheresidency.com/',
+    category: 'Residency',
+    geography: 'SF, NYC, London, Vienna, Berlin, Bangalore, Vancouver, Berkeley',
+    eligibility: 'Applications accepted cohort-by-cohort',
+    tags: ['residency', 'housing', 'builders', 'multi-city', 'community']
+  },
+  {
+    id: 'bagel-fund',
+    name: 'Bagel Fund',
+    description: 'Microgrants for young builders working on scalable, zero-to-one ideas',
+    external_link: 'https://bagel.fund/',
+    category: 'Microgrant',
+    geography: 'Global (except embargoed countries)',
+    eligibility: 'Young builders, usually 14-18 years old',
+    tags: ['microgrant', 'teenagers', 'young builders', 'global', 'moonshots']
+  },
+  {
+    id: 'osv-fellowship',
+    name: 'OSV Fellowship',
+    description: 'Fellowship and grants for ambitious builders 18+ working on moonshot ideas',
+    external_link: 'https://www.osv.llc/fellowships',
+    category: 'Fellowship',
+    geography: 'Global',
+    eligibility: 'Ambitious builders 18+ years old',
+    tags: ['fellowship', 'grant', 'builders', 'global', 'moonshots']
+  },
+  {
+    id: 'merge-club',
+    name: 'Merge Club',
+    description: 'Community for microgrant recipients including 776, 1517 Medici, and Emergent Ventures',
+    external_link: 'https://merge.club/',
+    category: 'Community',
+    geography: 'Global',
+    eligibility: 'Previous microgrant recipients encouraged; visitors welcome',
+    tags: ['community', 'microgrant recipients', 'network', 'alumni']
+  },
+  {
+    id: 'nautilus',
+    name: 'Nautilus',
+    description: '3-month residency in SF for artists, coders, and young polymaths working on passion projects',
+    external_link: 'https://nautilus.quest/',
+    category: 'Residency',
+    geography: 'SF (global applicants accepted)',
+    eligibility: 'Under 22 years old',
+    tags: ['residency', 'san francisco', 'artists', 'coders', 'polymaths', 'under 22']
+  },
+  {
+    id: 'fr8',
+    name: 'FR8',
+    description: 'Three-month hacker house in Finland for technical builders',
+    external_link: 'https://www.fr8.so/',
+    category: 'Hacker House',
+    geography: 'Finland',
+    eligibility: 'Mostly 30 or under; technical builders; teams encouraged',
+    tags: ['hacker house', 'finland', 'technical', 'teams', 'three months']
   },
   {
     id: 'thiel-fellowship',
     name: 'Thiel Fellowship',
-    description: 'The original stop-out grant. $100,000 over two years to skip or stop college and build something new. Highly competitive with strong alumni network.',
-    external_link: 'https://thielfellowship.org',
-    category: 'Microgrant',
+    description: 'Two-year, $200,000 grant for young people building instead of going to college',
+    external_link: 'https://thielfellowship.org/',
+    category: 'Fellowship',
     geography: 'Global',
-    eligibility: 'Under 23, willing to stop out of school',
-    tags: ['Microgrant', 'Peter Thiel', 'Prestigious', 'Two-Year Program']
-  },
-  {
-    id: 'south-park-commons',
-    name: 'South Park Commons',
-    description: 'Community for people in transition—between jobs, exploring new ideas, or starting companies. Provides workspace, funding, and community in San Francisco.',
-    external_link: 'https://www.southparkcommons.com',
-    category: 'Residency',
-    geography: 'San Francisco, CA',
-    eligibility: 'Experienced builders/operators exploring what\'s next',
-    tags: ['San Francisco', 'Exploration', 'Founders', 'Community']
-  },
-  {
-    id: 'on-deck',
-    name: 'On Deck',
-    description: 'Network of fellowship programs for founders, writers, angels, and more. Combines online programming with strong peer networks. Various programs including ODF (Founders).',
-    external_link: 'https://www.beondeck.com',
-    category: 'Program',
-    geography: 'Online (Global)',
-    eligibility: 'Varies by program',
-    tags: ['Online', 'Fellowship', 'Networking', 'Multiple Tracks']
-  },
-  {
-    id: 'zfellows',
-    name: 'Z Fellows',
-    description: 'Gap year fellowship for high school students. Combines online learning with real-world projects and mentorship. Alternative to going straight to college.',
-    external_link: 'https://www.zfellows.com',
-    category: 'Program',
-    geography: 'Online (Global)',
-    eligibility: 'High school age, interested in gap year',
-    tags: ['Gap Year', 'High School', 'Online', 'Mentorship']
+    eligibility: '22 or younger, no university degree',
+    tags: ['fellowship', 'grant', '$200k', 'peter thiel', 'stop out', 'prestigious']
   }
 ];
 
-export const mockCalendarItems: CalendarItem[] = [
+export const calendarItems: CalendarItem[] = [
   {
     id: 'cal-001',
-    title: 'The Hacker House Movement',
-    subject: 'Documentary exploring the rise of coliving spaces for builders',
-    release_date: '2024-12-15',
-    thumbnail_url: '/images/calendar/hacker-house-thumb.jpg',
+    title: "Canada's Hidden Builder Underworld",
+    subject: 'Documentary exploring Canadian builder communities from Vancouver to Calgary',
+    release_date: '2026-03-15',
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=Canada%27s+Hidden+Builder+Underworld',
     status: 'In Production'
   },
   {
     id: 'cal-002',
-    title: 'Interview: Founder of Emergent Ventures',
-    subject: 'Deep dive with Tyler Cowen on microgrants and talent',
-    release_date: '2025-01-08',
+    title: "What a $1,000 Microgrant Actually Does to a Young Brain",
+    subject: 'Deep dive on the psychological impact of no-strings microgrants',
+    release_date: '2026-04-01',
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=What+a+$1000+Microgrant+Does',
     status: 'Upcoming'
   },
   {
     id: 'cal-003',
-    title: 'Self-Taught to Series A',
-    subject: 'Following three self-taught founders through their fundraising journey',
-    release_date: '2025-01-22',
-    thumbnail_url: '/images/calendar/series-a-thumb.jpg',
+    title: 'The Residency: What Happens When Ambitious Builders Live Together',
+    subject: "Inside look at The Residency Vancouver's builder house dynamics",
+    release_date: '2026-05-01',
+    thumbnail_url: 'https://placehold.co/1920x1080/2B2B2B/D4A574?text=The+Residency+Inside+Look',
     status: 'Upcoming'
   }
 ];
