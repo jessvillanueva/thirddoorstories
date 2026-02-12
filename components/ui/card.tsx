@@ -49,3 +49,5 @@ export function Card({ children, className, onClick, href }: CardProps) {
 
   return <div className={combinedClassName}>{children}</div>;
 }
+
+export default Card;

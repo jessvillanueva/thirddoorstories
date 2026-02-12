@@ -5,10 +5,11 @@ interface ContainerProps {
   className?: string;
 }
 
-export function Container({ children, className }: ContainerProps) {
-  return (
-    <div className={cn('max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', className)}>
-      {children}
-    </div>
+export default function Container({ children, className }: ContainerProps) {
+  const classes = cn(
+    'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
+    className
   );
+
+  return <div className={classes}>{children}</div>;
 }
