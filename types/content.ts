@@ -1,49 +1,47 @@
 export interface Episode {
-  slug: string;
+  id: string;
   title: string;
+  slug: string;
   synopsis: string;
   description: string;
-  thumbnail_url: string;
-  video_url: string;
+  youtubeUrl: string;
   duration: string;
-  release_date: string;
-  series: string;
-  path_type: 'Interview' | 'Deep Dive' | 'Documentary Short';
-  location: string;
-  map_notes: string[];
-  bts_notes: string;
-  patreon_extras_url?: string;
+  publishedAt: string;
+  thumbnailUrl?: string;
+  series?: string;
   featured?: boolean;
+  tags?: string[];
+  btsNotes?: string;
+  mapNotes?: string;
 }
 
 export interface Essay {
-  slug: string;
+  id: string;
   title: string;
-  description: string;
-  cover_image_url: string;
-  body: string;
-  read_time: string;
-  publish_date: string;
-  topic_tags: string[];
+  slug: string;
+  synopsis: string;
+  content: string;
+  publishedAt: string;
+  readTime: string;
   featured?: boolean;
+  tags?: string[];
 }
 
 export interface MapEntry {
   id: string;
   name: string;
   description: string;
-  external_link: string;
-  category: 'Microgrant' | 'Residency' | 'Hacker House' | 'Program' | 'Fellowship' | 'Community';
+  category: string;
   geography: string;
   eligibility: string;
-  tags: string[];
+  applicationUrl: string;
+  featured?: boolean;
 }
 
 export interface CalendarItem {
   id: string;
   title: string;
-  subject: string;
-  release_date: string;
-  thumbnail_url?: string;
-  status: 'Upcoming' | 'In Production' | 'Released';
+  type: 'episode' | 'essay' | 'event';
+  date: string;
+  description: string;
 }
