@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from 'react';
 import { Body, Caption } from '@/components/ui/typography';
+import { trackEvent } from '@/lib/analytics';
 
 export default function EmailCaptureBar() {
   const [email, setEmail] = useState('');
@@ -36,6 +37,9 @@ export default function EmailCaptureBar() {
         setStatus('success');
         setMessage(data.message || 'Thanks! Check your email to confirm.');
         setEmail('');
+        
+        // Track successful signup
+        trackEvent('Email Signup', { location: 'homepage' });
       } else {
         setStatus('error');
         setMessage(data.message || 'Something went wrong. Please try again.');
