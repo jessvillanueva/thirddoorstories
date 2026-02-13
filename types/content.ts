@@ -17,14 +17,15 @@ export interface Episode {
 
 export interface Essay {
   id: string;
-  title: string;
   slug: string;
-  synopsis: string;
-  content: string;
+  title: string;
+  description: string;
   publishedAt: string;
-  readTime: string;
   featured?: boolean;
-  tags?: string[];
+  coverImageUrl: string;
+  body: string;
+  readTime: string;
+  tags: string[];
 }
 
 export interface MapEntry {
@@ -35,13 +36,11 @@ export interface MapEntry {
   geography: string;
   eligibility: string;
   applicationUrl: string;
-  featured?: boolean;
 }
 
 export interface CalendarItem {
   id: string;
   title: string;
-  type: 'episode' | 'essay' | 'event';
+  type: string;
   date: string;
-  description: string;
 }

@@ -25,11 +25,12 @@ export default function MapFilter({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search programs..."
           className="w-full px-4 py-3 rounded-lg border-2 border-border focus:border-gold focus:outline-none text-base"
+          aria-label="Search programs"
         />
       </div>
 
       {/* Category Filters */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
         {categories.map((category) => (
           <button
             key={category}
@@ -41,6 +42,7 @@ export default function MapFilter({
                 : 'bg-offwhite text-text-secondary hover:text-charcoal hover:bg-border'
               }
             `}
+            aria-pressed={activeCategory === category}
           >
             {category}
           </button>
