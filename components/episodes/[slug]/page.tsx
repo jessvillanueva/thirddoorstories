@@ -1,16 +1,19 @@
+// app/episodes/[slug]/page.tsx
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Container from '@/components/ui/container';
 import { Heading, Body, Caption } from '@/components/ui/typography';
 import Button from '@/components/ui/button';
-import YouTubeEmbed from '@/components/episodes/youtubeembed';
 import EpisodeCard from '@/components/episodes/episodecard';
 import { mockEpisodes } from '@/lib/mock-data';
 import { formatDate } from '@/lib/utils';
+import { generateVideoSchema } from '@/lib/structured-data';
 
 interface PageProps {
   params: { slug: string };
 }
+
+type Episode = (typeof mockEpisodes)[number];
 
 export async function generateStaticParams() {
   return mockEpisodes.map((episode) => ({
@@ -18,8 +21,10 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const episode = mockEpisodes.find((ep) => ep.slug === params.slug);
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const episode = mockEpisodes.find((e) => e.slug === params.slug);
 
   if (!episode) {
     return {
@@ -27,124 +32,171 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const title = episode.title ?? 'Episode';
+  const description =
+    episode.description ??
+    'Documentary episode from Third Door Stories about unconventional paths.';
+
+  const imageUrl =
+    episode.thumbnailUrl ??
+    'https://thirddoorstories.com/og-images/episodes.jpg';
+
   return {
-    title: `${episode.title} | Third Door Stories`,
-    description: episode.synopsis,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'video.other',
+      url: `https://thirddoorstories.com/episodes/${episode.slug}`,
+      images: [
+        {
+          url: imageUrl,
+          width: 1920,
+          height: 1080,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [imageUrl],
+    },
   };
 }
 
 export default function EpisodePage({ params }: PageProps) {
-  const episode = mockEpisodes.find((ep) => ep.slug === params.slug);
+  const episode = mockEpisodes.find((e) => e.slug === params.slug);
 
   if (!episode) {
     notFound();
   }
 
-  // Get related episodes (same series, excluding current)
-  const relatedEpisodes = mockEpisodes
-    .filter((ep) => ep.series === episode.series && ep.id !== episode.id)
-    .slice(0, 3);
+  const currentEpisode = episode as Episode;
+
+  const relatedEpisodes: Episode[] = mockEpisodes
+    .filter(
+      (e) =>
+        e.id !== currentEpisode.id && e.series === currentEpisode.series
+    )
+    .slice(0, 2);
+
+  const videoSchema = generateVideoSchema(currentEpisode);
+
+  const youtubeId =
+    (currentEpisode as unknown as { youtubeId?: string }).youtubeId ??
+    (currentEpisode as unknown as { videoUrl?: string }).videoUrl ??
+    '';
+
+  const iframeSrc = youtubeId
+    ? `https://www.youtube-nocookie.com/embed/${youtubeId}`
+    : '';
 
   return (
-    <div className="py-16 bg-background min-h-screen">
-      <Container>
-        {/* Video Section */}
-        <div className="mb-8">
-          <YouTubeEmbed 
-            videoUrl={episode.youtubeUrl} 
-            title={episode.title} 
-          />
-        </div>
-
-        {/* Episode Info */}
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            {episode.series && (
-              <Caption className="bg-gold text-charcoal px-3 py-1 rounded-full font-bold">
-                {episode.series}
-              </Caption>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+      />
+      <div className="py-16 bg-background min-h-screen">
+        <Container>
+          {/* Video Player */}
+          <div className="relative w-full aspect-video overflow-hidden rounded-lg mb-8">
+            {iframeSrc ? (
+              <iframe
+                src={iframeSrc}
+                title={
+                  currentEpisode.title
+                    ? `Video: ${currentEpisode.title}`
+                    : 'Episode video player'
+                }
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+              />
+            ) : (
+              <div className="flex items-center justify-center w-full h-full bg-offwhite text-text-secondary">
+                Video coming soon.
+              </div>
             )}
-            <Caption className="text-text-secondary">
-              {formatDate(episode.publishedAt)} • {episode.duration}
-            </Caption>
           </div>
 
-          <Heading level={1} className="mb-4">
-            {episode.title}
-          </Heading>
-
-          <Body className="text-text-secondary mb-6">
-            {episode.description}
-          </Body>
-
-          {episode.tags && episode.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {episode.tags.map((tag) => (
-                <Caption
-                  key={tag}
-                  className="bg-offwhite text-text-secondary px-3 py-1 rounded-full border border-border"
-                >
-                  {tag}
+          {/* Episode Info */}
+          <article className="max-w-3xl mx-auto">
+            <div className="flex items-center gap-3 mb-6">
+              {currentEpisode.publishedAt && (
+                <Caption className="text-text-secondary">
+                  {formatDate(currentEpisode.publishedAt)}
                 </Caption>
-              ))}
+              )}
+              <span className="text-text-secondary">•</span>
+              {currentEpisode.duration && (
+                <Caption className="text-text-secondary">
+                  {currentEpisode.duration}
+                </Caption>
+              )}
             </div>
+
+            <Heading level={1} className="mb-6">
+              {currentEpisode.title}
+            </Heading>
+
+            {currentEpisode.description && (
+              <Body className="mb-8 leading-relaxed text-text-secondary">
+                {currentEpisode.description}
+              </Body>
+            )}
+
+            {/* BTS Notes */}
+            {currentEpisode.btsNotes && (
+              <section className="mt-12 mb-12">
+                <Heading level={2} className="mb-4">
+                  How This Story Came Together
+                </Heading>
+                <Body className="leading-relaxed whitespace-pre-line">
+                  {currentEpisode.btsNotes}
+                </Body>
+              </section>
+            )}
+
+            {/* Patreon CTA */}
+            <section
+              aria-label="Support Third Door Stories for extended episode content"
+              className="bg-offwhite border-2 border-border p-8 rounded-lg mb-12"
+            >
+              <Heading level={3} className="mb-4">
+                Unlock Extended Interview &amp; Director&apos;s Commentary
+              </Heading>
+              <Body className="text-text-secondary mb-6">
+                Join for $5/month to get early access, extended cuts, and BTS
+                content.
+              </Body>
+              <Button href="/support" variant="primary" size="lg">
+                Become a Supporter
+              </Button>
+            </section>
+          </article>
+
+          {/* Related Episodes */}
+          {relatedEpisodes.length > 0 && (
+            <section
+              className="max-w-6xl mx-auto mt-16"
+              aria-label="More episodes in this series"
+            >
+              <Heading level={2} className="mb-8">
+                More Stories Like This
+              </Heading>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {relatedEpisodes.map((ep) => (
+                  <EpisodeCard key={ep.id} {...ep} />
+                ))}
+              </div>
+            </section>
           )}
-        </div>
-
-        {/* Map Notes */}
-        {episode.mapNotes && (
-          <div className="mb-12 p-6 bg-offwhite rounded-lg border border-border">
-            <Heading level={3} className="mb-3">
-              Programs Mentioned
-            </Heading>
-            <Body className="text-text-secondary">{episode.mapNotes}</Body>
-          </div>
-        )}
-
-        {/* BTS Notes */}
-        {episode.btsNotes && (
-          <div className="mb-12 p-6 bg-gold/10 rounded-lg border border-gold/20">
-            <Heading level={3} className="mb-3">
-              Behind the Scenes
-            </Heading>
-            <Body className="text-text-secondary">{episode.btsNotes}</Body>
-          </div>
-        )}
-
-        {/* Patreon CTA */}
-        <div className="mb-12 p-8 bg-charcoal text-offwhite rounded-lg text-center">
-          <Heading level={2} className="text-offwhite mb-4">
-            Want More Like This?
-          </Heading>
-          <Body className="text-offwhite/80 mb-6 max-w-2xl mx-auto">
-            Support Third Door Stories on Patreon to get early access, behind-the-scenes content, and help shape future episodes.
-          </Body>
-          <Button href="/support" variant="primary" size="lg">
-            Support on Patreon
-          </Button>
-        </div>
-
-        {/* Related Episodes */}
-        {relatedEpisodes.length > 0 && (
-          <div>
-            <Heading level={2} className="mb-6">
-              More from {episode.series}
-            </Heading>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedEpisodes.map((ep) => (
-                <EpisodeCard
-                  key={ep.id}
-                  title={ep.title}
-                  synopsis={ep.synopsis}
-                  duration={ep.duration}
-                  slug={ep.slug}
-                  series={ep.series}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-      </Container>
-    </div>
+        </Container>
+      </div>
+    </>
   );
 }

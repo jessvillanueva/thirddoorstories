@@ -6,7 +6,8 @@ import TierTable from '@/components/support/tiertable';
 
 export const metadata: Metadata = {
   title: 'Support',
-  description: 'Support independent storytelling. No ads, no fluff. Your support keeps Third Door Stories real.',
+  description:
+    'Support independent storytelling. No ads, no fluff. Your support keeps Third Door Stories real.',
 };
 
 export default function SupportPage() {
@@ -27,10 +28,12 @@ export default function SupportPage() {
           {/* Why Support Matters */}
           <section className="mb-12">
             <Body className="text-lg mb-4">
-              Every episode costs time, gear, and travel. Patreon supporters make this sustainable.
+              Every episode costs time, gear, and travel. Patreon supporters make this
+              sustainable.
             </Body>
             <Body className="text-lg">
-              You're not just funding videos—you're building infrastructure for young people questioning default paths.
+              You&apos;re not just funding videos&mdash;you&apos;re building infrastructure
+              for young people questioning default paths.
             </Body>
           </section>
 
@@ -44,15 +47,15 @@ export default function SupportPage() {
 
           {/* CTAs */}
           <div className="space-y-4">
-            <Button 
-              href="https://patreon.com/thirddoorstories" 
-              variant="primary" 
+            <Button
+              href="https://patreon.com/thirddoorstories"
+              variant="primary"
               size="lg"
               className="w-full"
             >
-              Become a Supporter on Patreon →
+              Become a Supporter on Patreon &rarr;
             </Button>
-            
+
             <div className="text-center">
               <Caption className="text-text-secondary">
                 Or join as a free member to get email updates
@@ -66,11 +69,13 @@ export default function SupportPage() {
               Unlock Extended Content
             </Heading>
             <Body className="mb-6 text-offwhite">
-              Supporters get access to extended interviews, behind-the-scenes notes, director commentary, 
-              and early access to new episodes. Join to support independent media and unlock exclusive content.
+              Supporters get access to extended interviews, behind-the-scenes notes,
+              director commentary, and early access to new episodes. Join to support
+              independent media and unlock exclusive content.
             </Body>
             <Caption className="text-gold italic">
-              "This extended interview with the 1517 Medici recipient is for supporters only."
+              &quot;This extended interview with the 1517 Medici recipient is for
+              supporters only.&quot;
             </Caption>
           </div>
         </div>

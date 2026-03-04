@@ -1,28 +1,25 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        charcoal: "#2B2B2B",
-        offwhite: "#F5F5F0",
-        gold: "#D4A574",
-        teal: "#4A9B8E",
-        sage: "#8B9D83",
-        text: {
-          primary: "#1A1A1A",
-          secondary: "#666666",
-          inverted: "#F5F5F0",
-        },
-        border: "#E0E0E0",
+        background: '#050608',         // dark page background
+        charcoal: '#0D1015',           // darker section / hero background
+        offwhite: '#F5F5F0',           // light accents
+        primary: '#D4A574',            // gold accent
+        'text-primary': '#F8F9FA',     // main text on dark
+        'text-secondary': '#A0A3B1',   // muted text on dark
+        border: '#2A2E3A',             // subtle borders
       },
     },
   },
   plugins: [],
 };
+
 export default config;

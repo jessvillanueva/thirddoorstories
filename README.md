@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+***
+
+## `README.md`
+
+```md
+# Third Door Stories – Web
+
+Independent documentary & media site for Third Door Stories. Episodes, essays, and the Third Door Map of microgrants, residencies, and hacker houses.[file:219]
+
+---
+
+## Project Overview
+
+This site is the home base for:
+
+- Episodes documenting unconventional paths.
+- The Third Door Map (microgrants, residencies, hacker houses).
+- Support funnel via Patreon/ConvertKit.
+- About, Support, and collaboration pages.[file:219]
+
+Target users: 17–30‑year‑olds questioning default school/career paths and early‑stage builders looking for alternative programs.[file:219]
+
+---
+
+## Tech Stack
+
+- Framework: Next.js (App Router, TypeScript)
+- UI: React + Tailwind CSS + custom components
+- Hosting: Vercel
+- Analytics: Plausible
+- Email: ConvertKit
+- Video: YouTube embeds (privacy‑enhanced `youtube-nocookie.com`)[web:305][web:310][web:313][file:219]
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install deps
+npm install
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Lint
+npm run lint
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Build for production
+npm run build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Start production build locally
+npm start

@@ -5,7 +5,8 @@ import Button from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Work With Me',
-  description: 'Commissioned documentaries, filmmaking services, and story inquiries for Third Door Stories.',
+  description:
+    'Commissioned documentaries, filmmaking services, and story inquiries for Third Door Stories.',
 };
 
 export default function CollaboratePage() {
@@ -30,22 +31,25 @@ export default function CollaboratePage() {
                 Commissioned Documentaries
               </Heading>
               <Body className="mb-3">
-                Short-form or feature documentaries for mission-aligned organizations—residencies, microgrant funds, 
-                alternative education programs, and builder communities.
+                Short-form or feature documentaries for mission-aligned
+                organizations&mdash;residencies, microgrant funds, alternative
+                education programs, and builder communities.
               </Body>
               <Body className="text-text-secondary italic">
-                I only work with organizations aligned with Third Door values: no corporate BS, no hollow "innovation" 
-                messaging. Real stories about real paths.
+                I only work with organizations aligned with Third Door values:
+                no corporate BS, no hollow &quot;innovation&quot; messaging.
+                Real stories about real paths.
               </Body>
             </div>
 
             <div>
               <Heading level={2} className="mb-3">
-                Filmmaking & Video Services
+                Filmmaking &amp; Video Services
               </Heading>
               <Body>
-                Available for weddings, events, brand stories, product launches, video editing and post-production, 
-                and YouTube thumbnail design.
+                Available for weddings, events, brand stories, product
+                launches, video editing and post-production, and YouTube
+                thumbnail design.
               </Body>
             </div>
 
@@ -54,10 +58,12 @@ export default function CollaboratePage() {
                 Speaking
               </Heading>
               <Body className="mb-2">
-                Topics: Alternative paths, storytelling, youth development, and independent media.
+                Topics: alternative paths, storytelling, youth development, and
+                independent media.
               </Body>
               <Body className="text-text-secondary">
-                Audiences: Schools, conferences, residencies, accelerators, and builder communities.
+                Audiences: schools, conferences, residencies, accelerators, and
+                builder communities.
               </Body>
             </div>
           </section>
@@ -68,11 +74,17 @@ export default function CollaboratePage() {
               Want to Be Featured?
             </Heading>
             <Body className="mb-6">
-              Are you a builder, microgrant recipient, residency alumni, or running a hacker house? Or know someone 
-              who should be featured? I'm always looking for compelling stories about unconventional paths.
+              Are you a builder, microgrant recipient, residency alumni, or
+              running a hacker house? Or know someone who should be featured?
+              I&apos;m always looking for compelling stories about
+              unconventional paths.
             </Body>
-            <Button href="https://tally.so/r/placeholder" variant="primary" size="lg">
-              Submit Your Story →
+            <Button
+              href="https://tally.so/r/placeholder"
+              variant="primary"
+              size="lg"
+            >
+              Submit Your Story &rarr;
             </Button>
           </div>
 
@@ -83,13 +95,16 @@ export default function CollaboratePage() {
             </Heading>
             <Body className="mb-4">
               <strong>Email:</strong>{' '}
-              <a href="mailto:jess@thirddoorstories.com" className="text-gold hover:underline">
+              <a
+                href="mailto:jess@thirddoorstories.com"
+                className="text-primary hover:underline"
+              >
                 jess@thirddoorstories.com
               </a>
             </Body>
             <Caption className="text-text-secondary">
-              For collaboration inquiries, please include: (1) What you're looking for, (2) Timeline, (3) Budget 
-              (if applicable)
+              For collaboration inquiries, please include: (1) what you&apos;re
+              looking for, (2) timeline, (3) budget (if applicable).
             </Caption>
           </section>
         </div>

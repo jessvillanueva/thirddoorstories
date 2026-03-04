@@ -3,34 +3,41 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import SkipLink from '@/components/ui/skip-link';
+import { siteConfig } from '@/lib/seo';
+import { generateOrganizationSchema } from '@/lib/structured-data';
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Third Door Stories',
-    template: '%s | Third Door Stories',
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: 'Documenting the hidden paths to meaningful work—microgrants, residencies, and builder communities for 17-30yos questioning default career paths.',
-  keywords: ['microgrants', 'residencies', 'alternative to college', 'hacker houses', 'third door', 'independent learning', 'builders'],
-  authors: [{ name: 'Jess Villanueva' }],
-  creator: 'Jess Villanueva',
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  metadataBase: new URL(siteConfig.url),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://thirddoorstories.com',
-    title: 'Third Door Stories',
-    description: 'Documenting the hidden paths to meaningful work—microgrants, residencies, and builder communities.',
-    siteName: 'Third Door Stories',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Third Door Stories',
-    description: 'Documenting the hidden paths to meaningful work—microgrants, residencies, and builder communities.',
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -39,23 +46,22 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const isProduction = process.env.NODE_ENV === 'production';
-  const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const orgSchema = generateOrganizationSchema();
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <head>
-        {isProduction && plausibleDomain && (
-          <script
-            defer
-            data-domain={plausibleDomain}
-            src="https://plausible.io/js/script.js"
-          />
-        )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
       </head>
-      <body className="antialiased">
+      <body className={inter.className}>
+        <SkipLink />
         <Header />
-        <main>{children}</main>
+        <main id="main-content" className="min-h-screen">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
