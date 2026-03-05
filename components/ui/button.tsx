@@ -1,5 +1,5 @@
 // components/ui/button.tsx
-import Link from 'next/link';
+import Link, { LinkProps } from 'next/link';
 import clsx from 'clsx';
 import { ComponentPropsWithoutRef, ReactNode } from 'react';
 
@@ -19,7 +19,8 @@ type ButtonAsButton = BaseButtonProps &
   };
 
 type ButtonAsLink = BaseButtonProps &
-  ComponentPropsWithoutRef<'a'> & {
+  Omit<ComponentPropsWithoutRef<'a'>, 'href'> &
+  LinkProps & {
     href: string;
   };
 
@@ -37,7 +38,7 @@ const variantClasses: Record<Variant, string> = {
 const sizeClasses: Record<Size, string> = {
   sm: 'px-3 py-2 text-sm',
   md: 'px-4 py-2.5 text-sm',
-  lg: 'px-5 py-3 text-base',
+  lg: 'px-5 py-3 text-base', // good mobile tap height
 };
 
 function getButtonClassName(
@@ -60,16 +61,25 @@ export default function Button(props: ButtonProps) {
     return (
       <Link
         href={href}
-        className={getButtonClassName({ variant, size, className }, 'no-underline')}
-        {...(rest as any)}
+        className={getButtonClassName(
+          { variant, size, className },
+          'no-underline'
+        )}
+        {...rest}
       >
         {children}
       </Link>
     );
   }
 
-  const { children, variant, size, className, type = 'button', ...rest } =
-    props as ButtonAsButton;
+  const {
+    children,
+    variant,
+    size,
+    className,
+    type = 'button',
+    ...rest
+  } = props as ButtonAsButton;
 
   return (
     <button
