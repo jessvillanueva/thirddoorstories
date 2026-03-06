@@ -1,5 +1,5 @@
 // app/episodes/loading.tsx
-import Container from '@/components/ui/container';
+import Container from '@/components/ui/Container';
 import { Heading, Body } from '@/components/ui/typography';
 import LoadingSpinner from '@/components/ui/loading-spinner';
 

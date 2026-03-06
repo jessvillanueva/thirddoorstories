@@ -1,86 +1,87 @@
-import type { Metadata } from 'next';
-import Container from '@/components/ui/container';
-import { Heading, Body, Caption } from '@/components/ui/typography';
-import Button from '@/components/ui/button';
-import TierTable from '@/components/support/tiertable';
-
-export const metadata: Metadata = {
-  title: 'Support – Third Door Stories',
-  description:
-    'Support independent documentary storytelling about unconventional paths.',
-};
+import Container from "@/components/ui/Container";
+import Button from "@/components/ui/Button";
+import EmailCaptureBar from "@/components/ui/EmailCaptureBar";
+import Footer from "@/components/layout/Footer";
 
 export default function SupportPage() {
   return (
-    <div className="py-16 bg-background min-h-screen">
-      <Container>
-        <div className="max-w-4xl mx-auto">
-          {/* Hero */}
-          <div className="mb-12 text-center">
-            <Heading level={1} className="mb-4">
-              Support Third Door Stories
-            </Heading>
-            <Heading level={2} className="text-text-secondary font-normal">
-              Independent media. No ads, no fluff. Your support keeps these
-              stories real.
-            </Heading>
-          </div>
+    <Container>
+      <section className="pb-8 pt-12">
+        <p className="overline mb-3">Support Third Door Stories</p>
+        <h1 className="mb-4 text-heading-1-mobile md:text-heading-1">
+          Help map the hidden paths.
+        </h1>
+        <p className="max-w-prose text-text-secondary">
+          Third Door Stories is independent. No ads, no sponsors, no VC. Your
+          support keeps the studio running and the map growing.
+        </p>
+      </section>
 
-          {/* Why Support Matters */}
-          <section className="mb-12">
-            <Body className="text-lg mb-4">
-              Every episode costs time, gear, and travel. Patreon supporters
-              make this sustainable.
-            </Body>
-            <Body className="text-lg">
-              You&apos;re not just funding videos&mdash;you&apos;re building
-              infrastructure for young people questioning default paths.
-            </Body>
-          </section>
-
-          {/* Tier Table */}
-          <section className="mb-12">
-            <Heading level={2} className="mb-6 text-center">
-              Membership Tiers
-            </Heading>
-            <TierTable />
-          </section>
-
-          {/* CTAs */}
-          <div className="space-y-4">
-            <Button
-              href="https://patreon.com/thirddoorstories"
-              variant="primary"
-              size="lg"
-              className="w-full"
-            >
-              Become a Supporter on Patreon →
+      <section className="mb-12">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Free tier */}
+          <div className="rounded-card border border-border-subtle bg-surface p-6">
+            <h3 className="mb-2 text-heading-3">Free</h3>
+            <p className="mb-4 text-[28px] font-bold text-gold">
+              $0 <span className="text-[14px] font-normal text-text-tertiary">forever</span>
+            </p>
+            <ul className="mb-4 space-y-0">
+              {["Public episodes", "Third Door Map access", "Email updates"].map(
+                (item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 border-b border-white/5 py-2 text-body-sm text-text-secondary"
+                  >
+                    <span className="font-semibold text-support">✓</span>
+                    {item}
+                  </li>
+                )
+              )}
+            </ul>
+            <Button variant="secondary" size="full">
+              Join the list
             </Button>
-
-            <div className="text-center">
-              <Caption className="text-text-secondary">
-                Or join as a free member to get email updates
-              </Caption>
-            </div>
           </div>
 
-          {/* Locked Preview Tease */}
-          <div className="mt-12 bg-charcoal text-offwhite p-8 rounded-lg">
-            <Heading level={3} className="mb-4 text-offwhite">
-              Unlock Extended Content
-            </Heading>
-            <Body className="mb-6 text-offwhite">
-              Supporters get access to extended interviews, behind-the-scenes
-              notes, director commentary, and early access to new episodes.
-              Join to support independent media and unlock exclusive content.
-            </Body>
-            <Caption className="text-gold italic">
-              &quot;This extended interview with the 1517 Medici recipient is
-              for supporters only.&quot;
-            </Caption>
+          {/* Paid tier */}
+          <div className="rounded-card border border-gold bg-surface p-6 shadow-gold-glow">
+            <h3 className="mb-2 text-heading-3">Underdog Supporter</h3>
+            <p className="mb-4 text-[28px] font-bold text-gold">
+              $5{" "}
+              <span className="text-[14px] font-normal text-text-tertiary">
+                / month
+              </span>
+            </p>
+            <ul className="mb-4 space-y-0">
+              {[
+                "Everything in Free",
+                "Extended interviews",
+                "Director\u2019s commentary",
+                "Early access to new episodes",
+                "Behind-the-scenes content",
+                "Name in credits",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 border-b border-white/5 py-2 text-body-sm text-text-secondary"
+                >
+                  <span className="font-semibold text-support">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Button variant="primary" size="full">
+              Become a Supporter
+            </Button>
           </div>
         </div>
-      </Container>
-    </div>
+      </section>
+
+      <section className="mb-12">
+        <EmailCaptureBar heading="Not ready to support yet? Get free updates when new episodes drop." />
+      </section>
+
+      <Footer />
+    </Container>
   );
 }

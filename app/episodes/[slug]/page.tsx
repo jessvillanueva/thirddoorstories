@@ -1,202 +1,74 @@
-// app/episodes/[slug]/page.tsx
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
-import Container from '@/components/ui/container';
-import { Heading, Body, Caption } from '@/components/ui/typography';
-import Button from '@/components/ui/button';
-import EpisodeCard from '@/components/episodes/episodecard';
-import { mockEpisodes } from '@/lib/mock-data';
-import { formatDate } from '@/lib/utils';
-import { generateVideoSchema } from '@/lib/structured-data';
+import Container from "@/components/ui/Container";
+import VideoCard from "@/components/ui/VideoCard";
+import Card from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
+import EpisodeCard from "@/components/ui/EpisodeCard";
+import Footer from "@/components/layout/Footer";
 
-interface PageProps {
-  params: { slug: string };
-}
-
-type Episode = (typeof mockEpisodes)[number];
-
-export async function generateStaticParams() {
-  return mockEpisodes.map((episode) => ({
-    slug: episode.slug,
-  }));
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const episode = mockEpisodes.find((e) => e.slug === params.slug);
-
-  if (!episode) {
-    return {
-      title: 'Episode Not Found',
-    };
-  }
-
-  const title = episode.title ?? 'Episode';
-  const description =
-    episode.description ??
-    'Documentary episode from Third Door Stories about unconventional paths.';
-
-  const imageUrl =
-    episode.thumbnailUrl ??
-    'https://thirddoorstories.com/og-images/episodes.jpg';
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: 'video.other',
-      url: `https://thirddoorstories.com/episodes/${episode.slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1920,
-          height: 1080,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [imageUrl],
-    },
-  };
-}
-
-export default function EpisodePage({ params }: PageProps) {
-  const episode = mockEpisodes.find((e) => e.slug === params.slug);
-
-  if (!episode) {
-    notFound();
-  }
-
-  const currentEpisode = episode as Episode;
-
-  const relatedEpisodes: Episode[] = mockEpisodes
-    .filter(
-      (e) =>
-        e.id !== currentEpisode.id && e.series === currentEpisode.series
-    )
-    .slice(0, 2);
-
-  const videoSchema = generateVideoSchema(currentEpisode);
-
-  const youtubeId =
-    (currentEpisode as unknown as { youtubeId?: string }).youtubeId ??
-    (currentEpisode as unknown as { videoUrl?: string }).videoUrl ??
-    '';
-
-  const iframeSrc = youtubeId
-    ? `https://www.youtube-nocookie.com/embed/${youtubeId}`
-    : '';
-
+export default function EpisodeDetailPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
-      />
-      <div className="py-16 bg-background min-h-screen">
-        <Container>
-          {/* Video Player */}
-          <div className="relative w-full aspect-video overflow-hidden rounded-lg mb-8">
-            {iframeSrc ? (
-              <iframe
-                src={iframeSrc}
-                title={
-                  currentEpisode.title
-                    ? `Video: ${currentEpisode.title}`
-                    : 'Episode video player'
-                }
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
-              />
-            ) : (
-              <div className="flex items-center justify-center w-full h-full bg-offwhite text-text-secondary">
-                Video coming soon.
-              </div>
-            )}
-          </div>
+    <Container>
+      <section className="mb-8 pt-8">
+        <VideoCard label="Pilot Episode" />
 
-          {/* Episode Info */}
-          <article className="max-w-3xl mx-auto">
-            <div className="flex items-center gap-3 mb-6">
-              {currentEpisode.publishedAt && (
-                <Caption className="text-text-secondary">
-                  {formatDate(currentEpisode.publishedAt)}
-                </Caption>
-              )}
-              <span className="text-text-secondary">•</span>
-              {currentEpisode.duration && (
-                <Caption className="text-text-secondary">
-                  {currentEpisode.duration}
-                </Caption>
-              )}
-            </div>
+        <div className="mt-6 mb-4 flex items-center gap-2 text-[13px] text-text-tertiary">
+          <span>Feb 12, 2026</span>
+          <span className="opacity-40">·</span>
+          <span>18 min</span>
+        </div>
 
-            <Heading level={1} className="mb-6">
-              {currentEpisode.title}
-            </Heading>
+        <h1 className="mb-4 text-heading-1-mobile md:text-heading-1">
+          Brian Scudamore: The Pilot
+        </h1>
+        <p className="mb-8 max-w-prose text-text-secondary leading-relaxed">
+          How a kid who dropped out of school built a junk empire, and what it
+          says about alternative paths. The pilot episode of Third Door Stories,
+          filmed and edited in 24 days from cold email to public launch.
+        </p>
 
-            {currentEpisode.description && (
-              <Body className="mb-8 leading-relaxed text-text-secondary">
-                {currentEpisode.description}
-              </Body>
-            )}
+        <h2 className="mb-3 text-heading-2">How This Story Came Together</h2>
+        <p className="mb-8 max-w-prose text-text-secondary leading-relaxed">
+          I cold-emailed Brian Scudamore&rsquo;s team on a Tuesday. By Thursday I
+          was on a call. Two weeks later I was on set. The whole process — from
+          first email to finished edit to public launch — took 24 days. That
+          speed matters because it proves the model works.
+        </p>
 
-            {/* BTS Notes */}
-            {currentEpisode.btsNotes && (
-              <section className="mt-12 mb-12">
-                <Heading level={2} className="mb-4">
-                  How This Story Came Together
-                </Heading>
-                <Body className="leading-relaxed whitespace-pre-line">
-                  {currentEpisode.btsNotes}
-                </Body>
-              </section>
-            )}
+        <Card highlight className="max-w-prose p-6">
+          <h3 className="mb-2 text-heading-3">
+            Unlock Extended Interview &amp; Director&rsquo;s Commentary
+          </h3>
+          <p className="mb-4 text-body-sm text-text-secondary">
+            Join for $5/month to get early access, extended cuts, and BTS
+            content.
+          </p>
+          <Button href="/support" variant="primary">
+            Become a Supporter
+          </Button>
+        </Card>
+      </section>
 
-            {/* Patreon CTA */}
-            <section
-              aria-label="Support Third Door Stories for extended episode content"
-              className="bg-offwhite border-2 border-border p-8 rounded-lg mb-12"
-            >
-              <Heading level={3} className="mb-4">
-                Unlock Extended Interview &amp; Director&apos;s Commentary
-              </Heading>
-              <Body className="text-text-secondary mb-6">
-                Join for $5/month to get early access, extended cuts, and BTS
-                content.
-              </Body>
-              <Button href="/support" variant="primary" size="lg">
-                Become a Supporter
-              </Button>
-            </section>
-          </article>
+      <section className="mb-8">
+        <h2 className="mb-4 text-heading-2">More Stories Like This</h2>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <EpisodeCard
+            href="/episodes/inside-a-hacker-house"
+            season="Season 1"
+            duration="Coming soon"
+            title="Inside a Hacker House"
+            description="What happens when 20 builders live together for three months."
+          />
+          <EpisodeCard
+            href="/episodes/the-microgrant-pipeline"
+            season="Season 1"
+            duration="Coming soon"
+            title="The Microgrant Pipeline"
+            description="The invisible funding ecosystem for young builders."
+          />
+        </div>
+      </section>
 
-          {/* Related Episodes */}
-          {relatedEpisodes.length > 0 && (
-            <section
-              className="max-w-6xl mx-auto mt-16"
-              aria-label="More episodes in this series"
-            >
-              <Heading level={2} className="mb-8">
-                More Stories Like This
-              </Heading>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {relatedEpisodes.map((ep) => (
-                  <EpisodeCard key={ep.id} {...ep} />
-                ))}
-              </div>
-            </section>
-          )}
-        </Container>
-      </div>
-    </>
+      <Footer />
+    </Container>
   );
 }

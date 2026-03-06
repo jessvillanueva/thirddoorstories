@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Container from '@/components/ui/container';
+import Container from '@/components/ui/Container';
 import { Heading, Body, Caption } from '@/components/ui/typography';
-import Button from '@/components/ui/button';
+import Button from '@/components/ui/Button';
 
 export const metadata: Metadata = {
   title: 'Work With Me',

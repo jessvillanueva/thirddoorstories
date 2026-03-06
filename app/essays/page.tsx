@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Container from '@/components/ui/container';
+import Container from '@/components/ui/Container';
 import { Heading, Body, Caption } from '@/components/ui/typography';
 import EssayCard from '@/components/essays/essaycard';
 import { mockEssays } from '@/lib/mock-data';

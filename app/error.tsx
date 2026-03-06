@@ -2,9 +2,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import Container from '@/components/ui/container';
+import Container from '@/components/ui/Container';
 import { Heading, Body } from '@/components/ui/typography';
-import Button from '@/components/ui/button';
+import Button from '@/components/ui/Button';
 
 export default function Error({
   error,
